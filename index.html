@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StudyAccompagnator - Smart Productivity</title>
+  <link rel="stylesheet" href="./style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="app-container">
+    <aside class="sidebar glass-panel">
+      <div class="logo">
+        <div class="logo-icon"></div>
+        <h2>StudyAccompagnator</h2>
+      </div>
+      <nav class="nav-menu" id="sidebar-nav">
+        <a href="#" class="nav-item active" data-target="view-dashboard">Dashboard</a>
+        <a href="#" class="nav-item" data-target="view-tasks">Tasks</a>
+        <a href="#" class="nav-item" data-target="view-calendar">Calendar</a>
+        <a href="#" class="nav-item" data-target="view-mindmap">Mind Map</a>
+        <a href="#" class="nav-item" data-target="view-settings">Settings</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="user-profile">
+          <div class="avatar" id="sidebar-avatar">S</div>
+          <div class="user-info">
+            <span class="user-name" id="sidebar-name">Student</span>
+            <span class="user-status">Focus Mode</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="top-header">
+        <div class="greeting">
+          <h1>Hello there! 👋</h1>
+          <p id="header-subtitle">You have 3 tasks on your plate today. Take a deep breath, you've got this!</p>
+        </div>
+      </header>
+
+      <div id="view-dashboard" class="view-section active">
+        <div class="dashboard-grid">
+          <section class="overview-section glass-panel">
+            <div class="section-header">
+              <h3>Recent Tasks overview</h3>
+              <button class="btn-secondary" onclick="document.querySelector('[data-target=\'view-tasks\']').click()">Go to Tasks</button>
+            </div>
+            <div class="overview-content" style="color: var(--text-secondary); line-height: 1.6;">
+              <p>Welcome to <strong>StudyAccompagnator</strong>! This is your personal, cozy space to get things done. Use the <strong>Tasks</strong> board to organize your mind, check the <strong>Calendar</strong> for what's coming up next, or hop into <strong>Settings</strong> to customize your vibe.</p>
+              <br/>
+              <p>Your focus timer is right over there when you're ready to dive in.</p>
+            </div>
+          </section>
+
+          <div class="widgets-sidebar">
+            <section class="timer-section glass-panel">
+              <div class="section-header">
+                <h3>Focus Timer</h3>
+              </div>
+              <div class="timer-display">
+                <svg class="progress-ring" height="160" width="160">
+                  <circle class="progress-ring__circle" stroke-width="8" fill="transparent" r="70" cx="80" cy="80"/>
+                </svg>
+                <div class="time-text" id="timer-display">25:00</div>
+              </div>
+              <div class="timer-controls">
+                <button class="btn-secondary" id="reset-btn">Reset</button>
+                <button class="btn-primary" id="start-btn">Start</button>
+              </div>
+              <div class="timer-modes">
+                <button class="mode-btn active" data-time="25">Pomodoro</button>
+                <button class="mode-btn" data-time="5">Short Break</button>
+              </div>
+            </section>
+            
+            <section class="stats-section glass-panel">
+               <div class="section-header">
+                <h3>Today's Progress</h3>
+              </div>
+              <div class="stat-item">
+                <span>Tasks Completed</span>
+                <span class="stat-value" id="stats-tasks-completed">1 / 4</span>
+              </div>
+               <div class="stat-item">
+                <span>Focus Time</span>
+                <span class="stat-value">0h 0m</span>
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
+
+      <div id="view-tasks" class="view-section">
+        <section class="task-board-section glass-panel full-height">
+          <div class="section-header">
+            <h3>My Tasks (Kanban)</h3>
+            <button class="btn-primary" id="add-task-btn">+ Add Task</button>
+          </div>
+          
+          <div class="kanban-board">
+            <!-- To Do -->
+            <div class="kanban-column" id="todo-column">
+              <h4 class="column-title">To Do</h4>
+              <div class="task-list">
+                <div class="task-card" draggable="true">
+                  <div class="task-tag tag-math">Math</div>
+                  <p class="task-title">Calculus Assignment 4</p>
+                  <p class="task-due">Due: 2026-05-15</p>
+                </div>
+                <div class="task-card" draggable="true">
+                  <div class="task-tag tag-cs">CompSci</div>
+                  <p class="task-title">Finish Hackathon Pitch</p>
+                  <p class="task-due">Due: 2026-05-18</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- In Progress -->
+            <div class="kanban-column" id="inprogress-column">
+              <h4 class="column-title">In Progress</h4>
+              <div class="task-list">
+                <div class="task-card" draggable="true">
+                  <div class="task-tag tag-physics">Physics</div>
+                  <p class="task-title">Read Chapter 5</p>
+                  <p class="task-due">Due: 2026-05-22</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Done -->
+            <div class="kanban-column" id="done-column">
+              <h4 class="column-title">Done</h4>
+              <div class="task-list">
+                <div class="task-card completed" draggable="true">
+                  <div class="task-tag tag-essay">Essay</div>
+                  <p class="task-title">Literature Review</p>
+                  <p class="task-due">Completed</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div id="view-calendar" class="view-section">
+        <section class="calendar-section glass-panel full-height" style="padding: 1.5rem;">
+          <div class="section-header">
+            <h3>May 2026</h3>
+            <div>
+              <button class="btn-secondary" style="margin-right: 0.5rem;">&lt;</button>
+              <button class="btn-secondary">&gt;</button>
+            </div>
+          </div>
+          <div class="calendar-grid" id="calendar-grid">
+          </div>
+        </section>
+      </div>
+
+      <div id="view-mindmap" class="view-section">
+        <section class="mindmap-section glass-panel full-height" style="padding: 1.5rem; display: flex; flex-direction: column;">
+          <div class="section-header">
+            <h3>Mind Map Studio <span style="font-size: 0.7rem; background: var(--accent-color); padding: 3px 8px; border-radius: 12px; margin-left: 10px; color: white; vertical-align: middle;">BETA</span></h3>
+            <button class="btn-primary">Sync New Doc</button>
+          </div>
+          <div style="flex-grow: 1; border: 1px dashed var(--panel-border); border-radius: 12px; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 1rem; background: rgba(0,0,0,0.1);">
+            <svg width="100" height="100" viewBox="0 0 24 24" fill="none" stroke="var(--text-secondary)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="opacity: 0.5;">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path d="M14.5 10.5l4-4"></path>
+              <circle cx="19.5" cy="5.5" r="2"></circle>
+              <path d="M9.5 13.5l-4 4"></path>
+              <circle cx="4.5" cy="18.5" r="2"></circle>
+              <path d="M13.5 14.5l4 4"></path>
+              <circle cx="18.5" cy="19.5" r="2"></circle>
+              <path d="M10.5 9.5l-4-4"></path>
+              <circle cx="5.5" cy="4.5" r="2"></circle>
+            </svg>
+            <p style="color: var(--text-secondary); text-align: center; max-width: 400px; font-size: 1.05rem; line-height: 1.5;">
+              <strong>I'm ready to help you learn!</strong><br><br>
+              Upload a PDF or paste your notes, and I'll automatically generate a beautiful, connected mind map to help you memorize everything faster.
+            </p>
+            <button class="btn-secondary" style="margin-top: 1rem;">Upload Document</button>
+          </div>
+        </section>
+      </div>
+
+      <div id="view-settings" class="view-section">
+        <section class="settings-section glass-panel full-height" style="padding: 1.5rem;">
+          <div class="section-header">
+            <h3>Settings</h3>
+          </div>
+          <div class="settings-form">
+            <div class="form-group">
+              <label for="settings-name">Display Name</label>
+              <input type="text" id="settings-name" value="Student">
+            </div>
+            <div class="form-group">
+              <label for="settings-theme">Theme Color</label>
+              <select id="settings-theme">
+                <option value="#6366f1">Indigo (Default)</option>
+                <option value="#10b981">Emerald</option>
+                <option value="#f43f5e">Rose</option>
+                <option value="#8b5cf6">Violet</option>
+              </select>
+            </div>
+            <button class="btn-primary" id="save-settings-btn" style="width: fit-content; margin-top: 1rem;">Save Settings</button>
+          </div>
+        </section>
+      </div>
+
+    </main>
+  </div>
+  
+  <div class="modal-overlay" id="task-modal">
+    <div class="modal-content glass-panel">
+      <h3 id="modal-title">Add New Task</h3>
+      <div class="form-group">
+        <label for="task-title-input">Task Title</label>
+        <input type="text" id="task-title-input" placeholder="What needs to be done?">
+      </div>
+      <div class="form-group">
+        <label for="task-due-input">Due Date</label>
+        <input type="date" id="task-due-input">
+      </div>
+      <div class="form-group">
+        <label for="task-tag-select">Category</label>
+        <select id="task-tag-select">
+          <option value="tag-math">Math</option>
+          <option value="tag-cs">CompSci</option>
+          <option value="tag-physics">Physics</option>
+          <option value="tag-essay">Essay</option>
+        </select>
+      </div>
+      <div class="modal-actions" style="display: flex; justify-content: space-between; width: 100%;">
+        <button class="btn-danger" id="delete-task-btn" style="display: none;">Delete</button>
+        <div style="display: flex; gap: 1rem;">
+          <button class="btn-secondary" id="cancel-task-btn">Cancel</button>
+          <button class="btn-primary" id="save-task-btn">Save Task</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="calendar-day-modal">
+    <div class="modal-content glass-panel">
+      <h3 id="calendar-day-title">Tasks for Day</h3>
+      <div id="calendar-day-tasks-list" style="display: flex; flex-direction: column; gap: 1rem; margin-bottom: 2rem;">
+      </div>
+      <div class="modal-actions">
+        <button class="btn-primary" id="close-calendar-day-btn">Close</button>
+      </div>
+    </div>
+  </div>
+  
+  <div class="chatbot-container">
+    <button id="chatbot-toggle-btn" class="chatbot-toggle-btn">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+      </svg>
+    </button>
+    <div id="chatbot-window" class="chatbot-window glass-panel">
+      <div class="chatbot-header">
+        <h4>Assistant</h4>
+        <button id="chatbot-close-btn">&times;</button>
+      </div>
+      <div id="chatbot-messages" class="chatbot-messages">
+        <div class="bot-msg">Hey there! I'm your StudyAccompagnator assistant. How can I help you out today? You can ask me to start a timer, add a task, or open your calendar!</div>
+      </div>
+      <div class="chatbot-input-area">
+        <input type="text" id="chatbot-input" placeholder="Type a command...">
+        <button id="chatbot-send-btn">Send</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./src/main.ts"></script>
+</body>
+</html>
